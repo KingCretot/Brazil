@@ -105,9 +105,9 @@ button.go:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
     <span class="tag">Part 2</span>
     <h2>The build week</h2>
     <p class="intro">Cisterns in Riacho das Almas, Monday to Friday.</p>
-    <div data-scale-list='[["lead_rate","How would you rate the team leadership during the week: direction, communication and responsiveness to the team?","quality"]]'></div>
-    <fieldset><legend><label for="lead_open">What is one thing leadership should do differently next time?</label></legend><textarea id="lead_open" name="lead_open"></textarea></fieldset>
-    <div data-scale-list='[["fam_time","How was the amount of time you spent with the families?","amount"],["loc_rate","How would you rate how the local Habitat team (Ivan, Cecy, Ignacio and Junior) organized and guided the work?","quality"]]'></div>
+    <div data-scale-list='[["lead_rate","How would you rate Jonathan's leadership as team leader during the week: direction, communication and responsiveness to the team?","quality"]]'></div>
+    <fieldset><legend><label for="lead_open">What is one thing Jonathan should do differently next time as team leader?</label></legend><textarea id="lead_open" name="lead_open"></textarea></fieldset>
+    <div data-scale-list='[["fam_time","How was the amount of time you spent with the families?","amount"],["loc_rate","How would you rate how the local Habitat team (Ivan, Cecy, Ignacio and Junior) organized and guided the work?","quality"],["loc_comm","How would you rate communication from Habitat Brasil and the local team, before and during the build?","quality"]]'></div>
     <fieldset><legend><label for="build_open">What was the biggest problem or missed opportunity of the week?</label></legend><textarea id="build_open" name="build_open"></textarea></fieldset>
     <div data-scale-list='[["worth","Considering the cost, time and effort, was the trip worth it for you?","worth"]]'></div>
   </section>
@@ -195,7 +195,7 @@ f.addEventListener('input', updateProgress);
 
 // progress: questions with a response out of the 12 questions
 const PRE = ['pre_org','pre_prep','cc_change','pre_length','pre_open'];
-const REST = ['lead_rate','lead_open','fam_time','loc_rate','build_open','worth','next_first','months','more'];
+const REST = ['lead_rate','lead_open','fam_time','loc_rate','loc_comm','build_open','worth','next_first','months','more'];
 function qlist(){ const skip = f.querySelector('input[name=pre_attended]:checked')?.value==='No'; return ['pre_attended',...(skip?[]:PRE),...REST]; }
 function updateProgress(){
   const QS = qlist();
