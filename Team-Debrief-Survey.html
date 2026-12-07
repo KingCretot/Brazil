@@ -142,7 +142,7 @@ button.go:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 
 <script>
 // Set this to the endpoint from your Formspree form, e.g. https://formspree.io/f/abcdwxyz
-const FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+const FORM_ENDPOINT = "https://formspree.io/f/xrpkbzae";
 
 // Every scale is balanced: the low end is as easy to pick as the high end, and no statement is worded as praise.
 const SCALES = {
@@ -230,7 +230,7 @@ f.addEventListener('submit', async e=>{
   if(data._gotcha) return;
   delete data._gotcha;
   btn.disabled = true; btn.textContent = 'Sending…';
-  const preview = FORM_ENDPOINT.includes('YOUR_FORM_ID');
+  const preview = FORM_ENDPOINT.includes("YOUR_FORM_ID");
   try{
     if(!preview){
       const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body:JSON.stringify(data)});
