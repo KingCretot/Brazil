@@ -1,0 +1,248 @@
+<title>Riacho das Almas Team Survey</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column, four parts, sticky progress strip. Cistern-water blue on cool paper, one sun-yellow accent. */
+:root{
+  --bg:#f3f6f7; --surface:#ffffff; --fg:#10242b; --muted:#56696f; --line:#d5dfe2;
+  --water:#0b5c78; --water-ink:#ffffff; --sun:#e8a317; --soft:#e3eef2; --ok:#1d7a4d; --err:#b3261e;
+  --display:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1a1f; --surface:#132a31; --fg:#e7f0f2; --muted:#9db3b9; --line:#27424b;
+  --water:#5cc0e0; --water-ink:#06222c; --sun:#f0b43a; --soft:#193943; --ok:#5fd29a; --err:#ff8a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1a1f; --surface:#132a31; --fg:#e7f0f2; --muted:#9db3b9; --line:#27424b;
+  --water:#5cc0e0; --water-ink:#06222c; --sun:#f0b43a; --soft:#193943; --ok:#5fd29a; --err:#ff8a80; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+.wrap{max-width:720px;margin:0 auto}
+header.top{padding:2.2rem 0 1.4rem}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font:700 clamp(2rem,6vw,2.9rem)/1.05 var(--display);margin:.4rem 0 .8rem;text-wrap:balance}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 .7rem}
+.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:.55rem max(16px,env(safe-area-inset-left,0px))}
+.progress .row{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);gap:1rem}
+.bar{max-width:720px;margin:.4rem auto 0;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--water);transition:width .25s}
+section.part{margin-top:2.6rem}
+.part h2{font:700 1.6rem/1.15 var(--display);margin:0 0 .3rem}
+.part .intro{color:var(--muted);margin:0 0 1.2rem;max-width:60ch}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--water);margin-bottom:.35rem}
+fieldset{border:0;margin:0;padding:1.05rem 0;border-top:1px solid var(--line);min-width:0}
+legend{padding:0;font-weight:500;float:left;width:100%;margin-bottom:.7rem}
+legend+*{clear:both}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.scale label{position:relative}
+.scale input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.scale span{display:grid;place-items:center;height:2.6rem;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);font-weight:600;color:var(--muted);transition:.12s}
+.scale input:hover+span{border-color:var(--water)}
+.scale input:checked+span{background:var(--water);border-color:var(--water);color:var(--water-ink)}
+.scale input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.anchors{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:.76rem;color:var(--muted);margin-top:.3rem;gap:.5rem}
+.anchors span:nth-child(2){text-align:center}.anchors span:nth-child(3){text-align:right}
+.choices{display:grid;gap:.5rem}
+.choice{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .85rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.choice:has(input:checked){border-color:var(--water);background:var(--soft)}
+.choice:has(input:focus-visible){outline:3px solid var(--sun);outline-offset:2px}
+.choice input{margin:.25rem 0 0;accent-color:var(--water)}
+.choice b{display:block;font-weight:600}
+.choice small{color:var(--muted)}
+textarea,input[type=text],input[type=email]{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:.65rem .8rem}
+textarea{min-height:5.5rem;resize:vertical}
+textarea:focus,input:focus{outline:3px solid var(--sun);outline-offset:1px;border-color:var(--water)}
+.hint{font-size:.85rem;color:var(--muted);margin:.35rem 0 0}
+.opt{color:var(--muted);font-weight:400}
+#otherbox{margin-top:.6rem}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+@media(max-width:560px){.months{grid-template-columns:repeat(3,1fr)}}
+.months .choice{padding:.6rem .5rem;justify-content:center;gap:.4rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+button.go{margin-top:1.6rem;font:600 1rem var(--body);background:var(--water);color:var(--water-ink);border:0;border-radius:10px;padding:.9rem 1.6rem;cursor:pointer}
+button.go:hover{filter:brightness(1.08)}
+button.go:disabled{opacity:.6;cursor:wait}
+button.go:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.msg{margin-top:1rem;padding:.9rem 1rem;border-radius:10px;border:1.5px solid var(--line);background:var(--surface)}
+.msg.err{border-color:var(--err);color:var(--err)}
+.thanks{margin-top:2.6rem;padding:1.6rem;border-radius:14px;background:var(--surface);border:1.5px solid var(--water)}
+.thanks h2{font:700 1.7rem var(--display);margin:0 0 .4rem}
+.hp{position:absolute;left:-9999px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Habitat for Humanity Global Village · Riacho das Almas, Brazil · Nov 22–28, 2026</div>
+  <h1>Team debrief survey</h1>
+  <p class="lede">About a dozen questions, 6 minutes or less. I need your honest read, including what went badly. Low scores and specific criticism are more useful to me than praise, and nothing you say will change how I see you.</p>
+  <p class="lede">Your answers are confidential, not anonymous: with a team of seven, a name is not required, but I may be able to guess who wrote what. Skip any question you would rather not answer.</p>
+</header>
+</div>
+
+<div class="progress"><div class="row"><span id="partlabel">Part 1 of 4 · Olinda &amp; Recife</span><span id="count">0 answered</span></div><div class="bar"><i id="fill"></i></div></div>
+
+<div class="wrap">
+<form id="f" novalidate>
+  <input type="hidden" name="_subject" value="Brazil team survey response">
+  <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <section class="part" data-part="Part 1 of 4 · Olinda &amp; Recife" id="p1">
+    <span class="tag">Part 1</span>
+    <h2>The days in Olinda and Recife</h2>
+    <p class="intro">Nov 18–21, before we left for Caruaru.</p>
+    <fieldset data-q="pre_attended"><legend>Were you with the team in Olinda and Recife?</legend>
+      <div class="choices" data-radio="pre_attended" data-opts='[["Yes","I was there for the pre-trip days"],["No","I joined the team on Nov 22"]]'></div></fieldset>
+    <div id="pretrip">
+    <div data-scale-list='[["pre_org","How would you rate the organization of the days in Olinda and Recife?","quality"],["pre_prep","How well did those days prepare you to work respectfully in the community in Riacho das Almas?","prep"],["cc_change","Compared with before the trip, how comfortable are you working across cultural and language differences?","change"]]'></div>
+    <fieldset><legend>How was the length of the pre-trip days?</legend>
+      <div class="choices" data-radio="pre_length" data-opts='[["Too short","I wanted more time before the build"],["About right",""],["Too long","Some of it could have been build days"],["They should be dropped",""]]'></div></fieldset>
+    <fieldset><legend><label for="pre_open">What was least useful or should change, and what was worth keeping?</label></legend><textarea id="pre_open" name="pre_open"></textarea></fieldset>
+    </div>
+    <p class="hint" id="skipnote" hidden>Thanks. Skip ahead to Part 2.</p>
+  </section>
+
+  <section class="part" data-part="Part 2 of 4 · The build week" id="p2">
+    <span class="tag">Part 2</span>
+    <h2>The build week</h2>
+    <p class="intro">Cisterns in Riacho das Almas, Monday to Friday.</p>
+    <div data-scale-list='[["lead_rate","How would you rate the team leadership during the week: direction, communication and responsiveness to the team?","quality"]]'></div>
+    <fieldset><legend><label for="lead_open">What is one thing leadership should do differently next time?</label></legend><textarea id="lead_open" name="lead_open"></textarea></fieldset>
+    <div data-scale-list='[["fam_time","How was the amount of time you spent with the families?","amount"],["loc_rate","How would you rate how the local Habitat team (Ivan, Cecy, Ignacio and Junior) organized and guided the work?","quality"]]'></div>
+    <fieldset><legend><label for="build_open">What was the biggest problem or missed opportunity of the week?</label></legend><textarea id="build_open" name="build_open"></textarea></fieldset>
+    <div data-scale-list='[["worth","Considering the cost, time and effort, was the trip worth it for you?","worth"]]'></div>
+  </section>
+
+  <section class="part" data-part="Part 3 of 4 · The next build" id="p3">
+    <span class="tag">Part 3</span>
+    <h2>Where should we build next?</h2>
+    <p class="intro">Pick the one you would most want to join. This guides the team's recommendation to Habitat.</p>
+    <fieldset data-q="next_first"><legend>My first choice <span class="opt">(required)</span></legend>
+      <div class="choices" data-radio="next_first" data-opts='[["Brazil: cisterns","Return to Pernambuco"],["Brazil: healthy homes construction","Return to Brazil, home build"],["Malawi: home construction",""],["Kenya: home construction",""],["Other",""]]'></div>
+      <div id="otherbox" hidden><label for="next_other" class="hint" style="margin:0 0 .3rem;display:block">Where, and what kind of build?</label><input type="text" id="next_other" name="next_other"></div></fieldset>
+    <fieldset data-q="months"><legend>Which months of 2027 could you realistically travel? <span class="opt">(select all that work)</span></legend>
+      <div class="months" id="months"></div>
+      <label class="choice" style="margin-top:.5rem"><input type="checkbox" name="months" value="Not sure yet"><span><b>Not sure yet</b></span></label></fieldset>
+  </section>
+
+  <section class="part" data-part="Part 4 of 4 · Anything else" id="p4">
+    <span class="tag">Part 4</span>
+    <h2>Anything else?</h2>
+    <fieldset><legend><label for="more">Is there anything else you want me to know, about the trip, the team or the next build?</label></legend><textarea id="more" name="more"></textarea></fieldset>
+    <button class="go" type="submit" id="send">Send my responses</button>
+    <div id="status" role="status" aria-live="polite"></div>
+  </section>
+</form>
+
+<div class="thanks" id="thanks" hidden>
+  <h2>Muito obrigado.</h2>
+  <p id="thanksmsg">Your responses are in. Jonathan will share the combined results with the team.</p>
+</div>
+</div>
+
+<script>
+// Set this to the endpoint from your Formspree form, e.g. https://formspree.io/f/abcdwxyz
+const FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
+// Every scale is balanced: the low end is as easy to pick as the high end, and no statement is worded as praise.
+const SCALES = {
+  quality:["Poor","Fair","Excellent"],
+  prep:   ["Not at all","Partly","Completely"],
+  change: ["Much less comfortable","About the same","Much more comfortable"],
+  amount: ["Far too little","About right","Far too much"],
+  worth:  ["Not worth it","Mixed","Absolutely worth it"]
+};
+const f = document.getElementById('f');
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function scaleHTML(name, kind){
+  const a = SCALES[kind];
+  let h = '<div class="scale">';
+  for(let v=1; v<=5; v++) h += `<label><input type="radio" name="${name}" id="${name}-${v}" value="${v}" aria-label="${v}"><span>${v}</span></label>`;
+  return h + `</div><div class="anchors"><span>1 · ${a[0]}</span><span>3 · ${a[1]}</span><span>5 · ${a[2]}</span></div>`;
+}
+document.querySelectorAll('[data-scale-list]').forEach(box=>{
+  JSON.parse(box.dataset.scaleList).forEach(([name,text,kind])=>{
+    const fs = document.createElement('fieldset'); fs.dataset.q = name;
+    fs.innerHTML = `<legend>${esc(text)}</legend>` + scaleHTML(name, kind);
+    box.appendChild(fs);
+  });
+});
+['January','February','March','April','May','June','July','August','September','October','November','December'].forEach(m=>{
+  document.getElementById('months').insertAdjacentHTML('beforeend',`<label class="choice"><input type="checkbox" name="months" value="${m}"><span><b>${m.slice(0,3)}</b></span></label>`);
+});
+document.querySelectorAll('[data-radio]').forEach(box=>{
+  const name = box.dataset.radio;
+  JSON.parse(box.dataset.opts).forEach(([label,sub],i)=>{
+    box.insertAdjacentHTML('beforeend', `<label class="choice"><input type="radio" name="${name}" id="${name}-${i}" value="${esc(label)}"><span><b>${esc(label)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></label>`);
+  });
+});
+
+function setPre(on){
+  const box = document.getElementById('pretrip');
+  box.hidden = !on; document.getElementById('skipnote').hidden = on;
+  box.querySelectorAll('input,textarea').forEach(i=>{ i.disabled = !on; });
+}
+f.addEventListener('change', e=>{
+  if(e.target.name==='pre_attended') setPre(e.target.value==='Yes');
+  if(e.target.name==='next_first'){
+    const box = document.getElementById('otherbox');
+    box.hidden = e.target.value!=='Other';
+    if(!box.hidden) document.getElementById('next_other').focus();
+  }
+  updateProgress();
+});
+f.addEventListener('input', updateProgress);
+
+// progress: questions with a response out of the 12 questions
+const PRE = ['pre_org','pre_prep','cc_change','pre_length','pre_open'];
+const REST = ['lead_rate','lead_open','fam_time','loc_rate','build_open','worth','next_first','months','more'];
+function qlist(){ const skip = f.querySelector('input[name=pre_attended]:checked')?.value==='No'; return ['pre_attended',...(skip?[]:PRE),...REST]; }
+function updateProgress(){
+  const QS = qlist();
+  const n = QS.filter(q=>{
+    const el = f.elements[q];
+    if(!el) return false;
+    if(el.value !== undefined && el.length === undefined) return el.value.trim() !== '';
+    return !!f.querySelector(`input[name=${q}]:checked`);
+  }).length;
+  document.getElementById('count').textContent = `${n} of ${QS.length} answered`;
+  document.getElementById('fill').style.width = (n/QS.length*100) + '%';
+}
+const parts = [...document.querySelectorAll('section.part')];
+function updatePart(){
+  let cur = parts[0];
+  parts.forEach(p=>{ if(p.getBoundingClientRect().top < window.innerHeight*0.4) cur = p; });
+  document.getElementById('partlabel').innerHTML = cur.dataset.part;
+}
+addEventListener('scroll', updatePart, {passive:true}); updateProgress(); updatePart();
+
+f.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const status = document.getElementById('status'), btn = document.getElementById('send');
+  status.innerHTML = '';
+  if(!f.querySelector('input[name=next_first]:checked')){
+    status.innerHTML = '<div class="msg err">Please choose a first choice for the next build in Part 3.</div>';
+    document.getElementById('p3').scrollIntoView({behavior:'smooth'}); return;
+  }
+  const data = {};
+  new FormData(f).forEach((v,k)=>{ data[k] = (k in data) ? data[k] + ', ' + v : v; });
+  if(data._gotcha) return;
+  delete data._gotcha;
+  btn.disabled = true; btn.textContent = 'Sending…';
+  const preview = FORM_ENDPOINT.includes('YOUR_FORM_ID');
+  try{
+    if(!preview){
+      const r = await fetch(FORM_ENDPOINT, {method:'POST', headers:{'Accept':'application/json','Content-Type':'application/json'}, body:JSON.stringify(data)});
+      if(!r.ok) throw new Error('bad status');
+    }
+    f.hidden = true;
+    document.getElementById('thanks').hidden = false;
+    if(preview) document.getElementById('thanksmsg').textContent = 'Preview only: nothing was sent because the Formspree address has not been added yet.';
+    document.getElementById('thanks').scrollIntoView({behavior:'smooth'});
+  }catch(err){
+    status.innerHTML = '<div class="msg err">Your responses did not send. Check your connection and press Send again. Nothing has been lost.</div>';
+    btn.disabled = false; btn.textContent = 'Send my responses';
+  }
+});
+</script>
