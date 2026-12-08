@@ -172,7 +172,7 @@ function draw(){
   dots('pre',[['Organization of the days',vals('org')],['Prepared me for the community',vals('prep')],['Cultural comfort vs. before the trip',vals('cc')]],1,5,'1 · poor / much less','5 · excellent / much more');
   bars('len',tally(vals('len'),['Too short','About right','Too long']),5,150);
   dots('build',[['Jonathan as team leader',vals('lead')],['Local Habitat team guided the work',vals('loc')],['Habitat Brasil communication',vals('comm')],['Worth the cost, time and effort',vals('worth')]],1,5,'1 · poor / not worth it','5 · excellent / worth it');
-  bars('fam',tally(vals('fam'),[1,2,3,4,5]).map(r=>[({1:'1 · far too little',2:'2 · too little',3:'3 · about right',4:'4 · too much',5:'5 · far too much'})[r[0]],r[1]]),5,170);
+  bars('fam',tally(vals('fam'),[1,2,3,4,5]).map(r=>[({1:'1 · far too little',2:'2 · too little',3:'3 · about right',4:'4 · too much',5:'5 · far too much'})[r[0]],r[1]]),6,170);
 }
 document.getElementById('s1').textContent=avg(vals('worth')).toFixed(1);
 document.getElementById('s2').textContent='Brazil / Kenya';
